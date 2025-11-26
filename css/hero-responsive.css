@@ -1,0 +1,27 @@
+/* HERO RESPONSIVE STANDALONE */
+@media (max-width: 991px) {
+    .hero-modern {
+        height: 100vh;
+        padding-top: 70px;
+    }
+    .hero-title-modern { font-size: 3rem; }
+    .hero-subtitle-modern { font-size: 1.2rem; }
+    .hero-description-modern { font-size: 1rem; }
+}
+
+@media (max-width: 767px) {
+    .hero-modern {
+        height: 100vh;
+        min-height: 600px;
+        padding-top: 60px;
+    }
+    .hero-title-modern { font-size: 2.5rem; }
+    .hero-buttons-modern { flex-direction: column; }
+    .btn-magnetic { width: 100%; max-width: 300px; }
+    .hero-stats { flex-direction: column; }
+}
+
+@media (max-width: 575px) {
+    .hero-title-modern { font-size: 2.2rem; }
+    .hero-subtitle-modern { font-size: 1rem; }
+}

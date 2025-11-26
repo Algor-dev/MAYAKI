@@ -1,0 +1,389 @@
+/* === AMÉLIORATIONS SYSTÈME DE RÉSERVATION === */
+
+/* Animation fadeIn pour les modales */
+@keyframes fadeIn {
+    from {
+        opacity: 0;
+    }
+    to {
+        opacity: 1;
+    }
+}
+
+/* Sélection active dans la carte principale */
+.card-3d.selected {
+    border: 3px solid var(--doré);
+    box-shadow: 0 25px 50px rgba(196, 167, 71, 0.4);
+}
+
+/* Badge de sélection automatique - animation pulse */
+.card-badge {
+    animation: badgePulse 2s ease-in-out infinite;
+}
+
+@keyframes badgePulse {
+    0%, 100% {
+        transform: scale(1);
+        box-shadow: 0 0 0 0 rgba(196, 167, 71, 0.7);
+    }
+    50% {
+        transform: scale(1.05);
+        box-shadow: 0 0 20px 10px rgba(196, 167, 71, 0);
+    }
+}
+
+/* Style pour les jours du calendrier sélectionnés */
+.calendar-day.selected {
+    background: var(--doré);
+    color: var(--noir);
+    font-weight: 700;
+}
+
+.calendar-day.in-range {
+    background: rgba(196, 167, 71, 0.3);
+    color: white;
+}
+
+.calendar-day.start-date {
+    border-radius: 10px 0 0 10px;
+}
+
+.calendar-day.end-date {
+    border-radius: 0 10px 10px 0;
+}
+
+.calendar-day-name {
+    padding: 0.5rem;
+    text-align: center;
+    font-weight: 600;
+    opacity: 0.6;
+    font-size: 0.9rem;
+}
+
+/* Résumé de sélection - animation */
+.selection-summary {
+    position: sticky;
+    top: 2rem;
+    background: rgba(255, 255, 255, 0.05);
+    backdrop-filter: blur(20px);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    border-radius: 20px;
+    padding: 2rem;
+    box-shadow: 0 20px 40px rgba(0, 0, 0, 0.3);
+}
+
+.summary-card {
+    background: rgba(255, 255, 255, 0.03);
+    border-radius: 15px;
+    padding: 1.5rem;
+    margin-bottom: 1.5rem;
+}
+
+.summary-header {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    margin-bottom: 1.5rem;
+    color: var(--doré);
+}
+
+.summary-header i {
+    font-size: 1.5rem;
+}
+
+.summary-header h5 {
+    margin: 0;
+    font-size: 1.2rem;
+}
+
+.summary-dates {
+    display: grid;
+    gap: 1rem;
+    margin-bottom: 1.5rem;
+}
+
+.date-item, .duration-item {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 0.8rem;
+    background: rgba(255, 255, 255, 0.05);
+    border-radius: 10px;
+    border: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.date-label, .duration-label {
+    opacity: 0.7;
+    font-size: 0.9rem;
+}
+
+.date-value, .duration-value {
+    font-weight: 600;
+    color: var(--doré);
+}
+
+.summary-price {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 1rem;
+    background: rgba(196, 167, 71, 0.1);
+    border: 1px solid rgba(196, 167, 71, 0.3);
+    border-radius: 10px;
+    font-size: 1.1rem;
+}
+
+.summary-price .price {
+    color: var(--doré);
+    font-weight: 700;
+    font-size: 1.3rem;
+}
+
+/* Effet de transition pour les étapes */
+.luxe-step {
+    opacity: 0;
+    transform: translateY(50px);
+    transition: all 0.8s ease;
+}
+
+.luxe-step.active {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+/* Améliorations des compteurs */
+.counter-value-elegant {
+    color: var(--doré);
+    position: relative;
+}
+
+.counter-value-elegant::after {
+    content: '';
+    position: absolute;
+    bottom: -5px;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 0;
+    height: 2px;
+    background: var(--doré);
+    transition: width 0.3s ease;
+}
+
+.counter-elegant:hover .counter-value-elegant::after {
+    width: 100%;
+}
+
+/* Services sélectionnés */
+.service-card.selected {
+    background: rgba(196, 167, 71, 0.1);
+    border-color: var(--doré);
+}
+
+/* Animation de chargement pour le paiement */
+@keyframes spin {
+    0% { transform: rotate(0deg); }
+    100% { transform: rotate(360deg); }
+}
+
+.btn-luxe-final:disabled {
+    opacity: 0.6;
+    cursor: not-allowed;
+}
+
+/* Modale de sélection d'hébergements */
+.accommodation-selector-modal {
+    animation: fadeIn 0.3s ease;
+}
+
+.accommodation-option {
+    transition: all 0.3s ease;
+}
+
+.accommodation-option:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 10px 25px rgba(196, 167, 71, 0.3);
+}
+
+/* Responsive amélioré */
+@media (max-width: 1024px) {
+    .selection-summary {
+        position: static;
+        margin-top: 2rem;
+    }
+}
+
+@media (max-width: 768px) {
+    .summary-card {
+        padding: 1rem;
+    }
+    
+    .date-item, .duration-item {
+        flex-direction: column;
+        gap: 0.5rem;
+        text-align: center;
+    }
+}
+
+/* Indicateur de chargement */
+.loading-indicator {
+    display: inline-block;
+    width: 20px;
+    height: 20px;
+    border: 3px solid rgba(255, 255, 255, 0.3);
+    border-radius: 50%;
+    border-top-color: var(--doré);
+    animation: spin 1s ease-in-out infinite;
+}
+
+/* Toast notifications (optionnel) */
+.toast-notification {
+    position: fixed;
+    top: 2rem;
+    right: 2rem;
+    background: rgba(196, 167, 71, 0.95);
+    color: var(--noir);
+    padding: 1rem 2rem;
+    border-radius: 10px;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
+    z-index: 10001;
+    animation: slideInRight 0.5s ease;
+}
+
+@keyframes slideInRight {
+    from {
+        transform: translateX(400px);
+        opacity: 0;
+    }
+    to {
+        transform: translateX(0);
+        opacity: 1;
+    }
+}
+
+/* Highlight pour nouvelle sélection */
+@keyframes highlight {
+    0%, 100% {
+        background: rgba(255, 255, 255, 0.05);
+    }
+    50% {
+        background: rgba(196, 167, 71, 0.2);
+    }
+}
+
+.card-3d.just-selected {
+    animation: highlight 1s ease;
+}
+
+/* Prix qui clignote lors de mise à jour */
+@keyframes priceUpdate {
+    0%, 100% {
+        transform: scale(1);
+    }
+    50% {
+        transform: scale(1.1);
+        color: var(--doré);
+    }
+}
+
+.price-updating {
+    animation: priceUpdate 0.5s ease;
+}
+
+/* Validation des champs */
+input:invalid:not(:placeholder-shown) {
+    border-color: #ff6b6b;
+}
+
+input:valid:not(:placeholder-shown) {
+    border-color: var(--doré);
+}
+
+/* Badge "Sélection automatique" amélioré */
+.card-badge.auto-selected {
+    background: linear-gradient(135deg, var(--doré) 0%, #d4a853 100%);
+    box-shadow: 0 5px 15px rgba(196, 167, 71, 0.4);
+}
+
+/* Transition fluide pour changement d'hébergement */
+.card-image.transitioning img {
+    animation: imageTransition 0.8s ease;
+}
+
+@keyframes imageTransition {
+    0% {
+        opacity: 0;
+        transform: scale(0.9);
+    }
+    100% {
+        opacity: 1;
+        transform: scale(1);
+    }
+}
+
+/* Style pour les éléments désactivés */
+.calendar-day.disabled {
+    opacity: 0.3;
+    cursor: not-allowed;
+    pointer-events: none;
+}
+
+.counter-btn-elegant:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+}
+
+/* Amélioration du hover sur galerie */
+.gallery-item {
+    position: relative;
+    overflow: hidden;
+}
+
+.gallery-item::after {
+    content: 'Voir options';
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    background: var(--doré);
+    color: var(--noir);
+    padding: 0.5rem 1rem;
+    border-radius: 10px;
+    opacity: 0;
+    transition: opacity 0.3s ease;
+    font-weight: 600;
+    pointer-events: none;
+}
+
+.gallery-item:hover::after {
+    opacity: 1;
+}
+
+/* Scroll smooth pour les étapes */
+html {
+    scroll-behavior: smooth;
+}
+
+/* Accessibilité - Focus visible */
+button:focus-visible,
+a:focus-visible,
+input:focus-visible {
+    outline: 2px solid var(--doré);
+    outline-offset: 3px;
+}
+
+/* Print styles (pour impression de confirmation) */
+@media print {
+    .luxe-particles,
+    .header-luxe,
+    .luxe-hero,
+    .luxe-footer,
+    .btn-luxe-modal {
+        display: none !important;
+    }
+    
+    .confirmation-modal {
+        position: static;
+        background: white;
+        color: black;
+    }
+}

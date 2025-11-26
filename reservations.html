@@ -1,0 +1,591 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Réservation - Maison Mayaki Lomé</title>
+    
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/hero-responsive.css">
+    <link rel="stylesheet" href="css/animations.css">
+    <link rel="stylesheet" href="css/modern.css">
+    <link rel="stylesheet" href="css/responsive.css">
+    <link rel="stylesheet" href="css/reservation-luxe.css">
+
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;500;600;700&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+    <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+</head>
+<body class="reservation-luxe">
+
+    <!-- BACKGROUND PARTICULES -->
+    <div class="luxe-particles">
+        <div class="particle"></div>
+        <div class="particle"></div>
+        <div class="particle"></div>
+        <div class="particle"></div>
+        <div class="particle"></div>
+    </div>
+
+    <header class="header-modern header-luxe">
+        <nav class="nav-modern">
+            <a href="index.html" class="logo-modern">
+                <span class="logo-text">MAISON MAYAKI</span>
+                <span class="logo-subtitle">Lomé</span>
+            </a>
+            
+            <div class="nav-actions-modern">
+                <a href="index.html" class="btn-luxe-outline">
+                    <i class="fas fa-arrow-left"></i>
+                    <span>Retour</span>
+                </a>
+            </div>
+        </nav>
+    </header>
+
+    <!-- HERO IMMERSIF -->
+    <section class="luxe-hero">
+        <div class="hero-background-luxe">
+            <div class="background-gradient"></div>
+            <div class="floating-elements">
+                <div class="float-element" style="--delay: 0s;">✨</div>
+                <div class="float-element" style="--delay: 1s;">🌟</div>
+                <div class="float-element" style="--delay: 2s;">💫</div>
+            </div>
+        </div>
+        
+        <div class="container">
+            <div class="luxe-hero-content">
+                <div class="hero-badge-luxe" data-aos="fade-down" data-aos-duration="1000">
+                    <i class="fas fa-crown"></i>
+                    <span id="luxe-badge">Expérience Exclusive</span>
+                </div>
+                
+                <h1 class="hero-title-luxe" data-aos="fade-up" data-aos-duration="1200">
+                    <span class="text-reveal" id="luxe-title">Votre Rêve</span>
+                    <span class="accent-glow" id="luxe-subtitle">Devient Réalité</span>
+                </h1>
+                
+
+            </div>
+        </div>
+
+        <div class="scroll-indicator-luxe">
+            <div class="mouse-luxe">
+                <div class="wheel-luxe"></div>
+            </div>
+            <span>Défilez pour réserver</span>
+        </div>
+    </section>
+
+    <!-- WIZARD DE RÉSERVATION LUXE -->
+    <section class="luxe-wizard">
+        <div class="wizard-container">
+            <!-- PROGRESS CIRCULAIRE -->
+            <div class="circular-progress" data-aos="zoom-in">
+                <div class="progress-circle">
+                    <svg width="120" height="120" viewBox="0 0 120 120">
+                        <circle class="progress-bg" cx="60" cy="60" r="54"></circle>
+                        <circle class="progress-fill" cx="60" cy="60" r="54" style="stroke-dashoffset: 339.292;"></circle>
+                    </svg>
+                    <div class="progress-content">
+                        <span class="step-current">1</span>
+                        <span class="step-total">/4</span>
+                    </div>
+                </div>
+                <div class="progress-labels">
+                    <span class="step-label active">Sélection</span>
+                    <span class="step-label">Dates</span>
+                    <span class="step-label">Personnes</span>
+                    <span class="step-label">Paiement</span>
+                </div>
+            </div>
+
+            <!-- ÉTAPES -->
+            <div class="wizard-steps">
+                <!-- ÉTAPE 1: SÉLECTION IMMERSIVE -->
+                <div class="luxe-step active" data-step="1">
+                    <div class="step-header-luxe">
+                        <h2 class="step-title">Choisissez Votre <span class="accent">Sanctuaire</span></h2>
+                        <p class="step-subtitle">Nous avons magiquement présélectionné votre espace idéal</p>
+                    </div>
+
+                    <div class="selection-immersive">
+                        <!-- CARTE PRINCIPALE 3D -->
+                        <div class="main-selection-3d" data-aos="flip-up">
+                            <div class="card-3d">
+                                <div class="card-face card-front">
+                                    <div class="card-badge">✨ SELECTION AUTOMATIQUE</div>
+                                    <div class="card-image">
+                                        <img id="luxe-selection-image" src="" alt="">
+                                        <div class="image-overlay"></div>
+                                    </div>
+                                    <div class="card-content">
+                                        <h3 id="luxe-selection-title">Chargement...</h3>
+                                        <p id="luxe-selection-desc"></p>
+                                        <div class="card-features">
+                                            <div class="feature">
+                                                <i class="fas fa-ruler-combined"></i>
+                                                <span id="luxe-selection-size"></span>
+                                            </div>
+                                            <div class="feature">
+                                                <i class="fas fa-users"></i>
+                                                <span id="luxe-selection-capacity"></span>
+                                            </div>
+                                            <div class="feature price-tag">
+                                                <i class="fas fa-tag"></i>
+                                                <span id="luxe-selection-price"></span>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                            <button class="btn-luxe-confirm" onclick="luxeSystem.nextStep()">
+                                <span>Confirmer Cette Magie</span>
+                                <i class="fas fa-sparkles"></i>
+                                <div class="btn-glow"></div>
+                            </button>
+                        </div>
+
+                        <!-- GALERIE ALTERNATIVE -->
+                        <div class="alternative-gallery" data-aos="fade-up" data-aos-delay="300">
+                            <h4 class="gallery-title">Explorez Nos Autres <span class="accent">Pépites</span></h4>
+                            <div class="gallery-grid">
+                                <div class="gallery-item" data-type="suite">
+                                    <div class="item-icon">
+                                        <i class="fas fa-hotel"></i>
+                                    </div>
+                                    <div class="item-content">
+                                        <h5>Suites Signature</h5>
+                                        <p>9 univers uniques</p>
+                                        <div class="item-stats">
+                                            <span><i class="fas fa-star"></i> 5.0</span>
+                                            <span><i class="fas fa-eye"></i> Vue exclusive</span>
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <div class="gallery-item" data-type="villa">
+                                    <div class="item-icon">
+                                        <i class="fas fa-home"></i>
+                                    </div>
+                                    <div class="item-content">
+                                        <h5>Villas Privées</h5>
+                                        <p>Espace familial premium</p>
+                                        <div class="item-stats">
+                                            <span><i class="fas fa-tree"></i> Jardin</span>
+                                            <span><i class="fas fa-swimming-pool"></i> Piscine</span>
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <div class="gallery-item" data-type="appartement">
+                                    <div class="item-icon">
+                                        <i class="fas fa-building"></i>
+                                    </div>
+                                    <div class="item-content">
+                                        <h5>Appartements</h5>
+                                        <p>Confort contemporain</p>
+                                        <div class="item-stats">
+                                            <span><i class="fas fa-wifi"></i> Fibre</span>
+                                            <span><i class="fas fa-utensils"></i> Cuisine</span>
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <div class="gallery-item" data-type="studio">
+                                    <div class="item-icon">
+                                        <i class="fas fa-couch"></i>
+                                    </div>
+                                    <div class="item-content">
+                                        <h5>Studios Design</h5>
+                                        <p>Élégance fonctionnelle</p>
+                                        <div class="item-stats">
+                                            <span><i class="fas fa-palette"></i> Design</span>
+                                            <span><i class="fas fa-compass"></i> Central</span>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- ÉTAPE 2: CALENDRIER MAGIQUE -->
+                <div class="luxe-step" data-step="2">
+                    <div class="step-header-luxe">
+                        <h2 class="step-title">Quand la <span class="accent">Magie</span> Opère</h2>
+                        <p class="step-subtitle">Sélectionnez vos dates de séjour enchanteresse</p>
+                    </div>
+
+                    <div class="calendar-magique" data-aos="zoom-in">
+                        <div class="calendar-container">
+                            <div class="calendar-header">
+                                <button class="nav-btn prev-month">
+                                    <i class="fas fa-chevron-left"></i>
+                                </button>
+                                <h4 id="current-month">Décembre 2024</h4>
+                                <button class="nav-btn next-month">
+                                    <i class="fas fa-chevron-right"></i>
+                                </button>
+                            </div>
+                            <div class="calendar-grid" id="calendar-days">
+                                <!-- Généré dynamiquement -->
+                            </div>
+                        </div>
+
+                        <div class="selection-summary">
+                            <div class="summary-card">
+                                <div class="summary-header">
+                                    <i class="fas fa-magic"></i>
+                                    <h5>Votre Sélection</h5>
+                                </div>
+                                <div class="summary-dates">
+                                    <div class="date-item">
+                                        <span class="date-label">Arrivée</span>
+                                        <span class="date-value" id="summary-checkin">--/--/----</span>
+                                    </div>
+                                    <div class="date-item">
+                                        <span class="date-label">Départ</span>
+                                        <span class="date-value" id="summary-checkout">--/--/----</span>
+                                    </div>
+                                    <div class="duration-item">
+                                        <span class="duration-label">Durée</span>
+                                        <span class="duration-value" id="summary-duration">0 nuit</span>
+                                    </div>
+                                </div>
+                                <div class="summary-price">
+                                    <span>Total estimé</span>
+                                    <span class="price" id="summary-estimate">0 FCFA</span>
+                                </div>
+                            </div>
+
+                            <button class="btn-luxe-continue" onclick="luxeSystem.nextStep()">
+                                <span>Continuer l'Expérience</span>
+                                <i class="fas fa-arrow-right"></i>
+                                <div class="btn-glow"></div>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- ÉTAPE 3: PERSONNALISATION -->
+                <div class="luxe-step" data-step="3">
+                    <div class="step-header-luxe">
+                        <h2 class="step-title">Personnalisez Votre <span class="accent">Expérience</span></h2>
+                        <p class="step-subtitle">Ajoutez la touche finale à votre séjour de rêve</p>
+                    </div>
+
+                    <div class="personalization-grid">
+                        <!-- COMPTEURS ÉLÉGANTS -->
+                        <div class="personalization-section" data-aos="fade-right">
+                            <div class="section-header">
+                                <i class="fas fa-users"></i>
+                                <h4>Composition du Séjour</h4>
+                            </div>
+                            <div class="elegant-counters">
+                                <div class="counter-elegant">
+                                    <div class="counter-header">
+                                        <i class="fas fa-user-friends"></i>
+                                        <span>Adultes</span>
+                                    </div>
+                                    <div class="counter-controls-elegant">
+                                        <button class="counter-btn-elegant" data-action="decrease" data-target="adults">
+                                            <i class="fas fa-minus"></i>
+                                        </button>
+                                        <span class="counter-value-elegant" id="adults-count">2</span>
+                                        <button class="counter-btn-elegant" data-action="increase" data-target="adults">
+                                            <i class="fas fa-plus"></i>
+                                        </button>
+                                    </div>
+                                </div>
+
+                                <div class="counter-elegant">
+                                    <div class="counter-header">
+                                        <i class="fas fa-child"></i>
+                                        <span>Enfants</span>
+                                    </div>
+                                    <div class="counter-controls-elegant">
+                                        <button class="counter-btn-elegant" data-action="decrease" data-target="children">
+                                            <i class="fas fa-minus"></i>
+                                        </button>
+                                        <span class="counter-value-elegant" id="children-count">0</span>
+                                        <button class="counter-btn-elegant" data-action="increase" data-target="children">
+                                            <i class="fas fa-plus"></i>
+                                        </button>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- SERVICES PREMIUM -->
+                        <div class="personalization-section" data-aos="fade-left">
+                            <div class="section-header">
+                                <i class="fas fa-concierge-bell"></i>
+                                <h4>Services Exclusifs</h4>
+                            </div>
+                            <div class="services-premium">
+                                <div class="service-card" data-service="breakfast">
+                                    <div class="service-icon">
+                                        <i class="fas fa-coffee"></i>
+                                    </div>
+                                    <div class="service-content">
+                                        <h5>Petit-déjeuner Gourmand</h5>
+                                        <p>Buffet continental avec spécialités locales</p>
+                                        <span class="service-price">+15.000 FCFA/jour</span>
+                                    </div>
+                                    <label class="service-toggle-luxe">
+                                        <input type="checkbox">
+                                        <span class="toggle-slider"></span>
+                                    </label>
+                                </div>
+
+                                <div class="service-card" data-service="airport">
+                                    <div class="service-icon">
+                                        <i class="fas fa-car"></i>
+                                    </div>
+                                    <div class="service-content">
+                                        <h5>Transfert Premium</h5>
+                                        <p>Voiture luxe avec chauffeur privé</p>
+                                        <span class="service-price">+35.000 FCFA</span>
+                                    </div>
+                                    <label class="service-toggle-luxe">
+                                        <input type="checkbox">
+                                        <span class="toggle-slider"></span>
+                                    </label>
+                                </div>
+
+                                <div class="service-card" data-service="spa">
+                                    <div class="service-icon">
+                                        <i class="fas fa-spa"></i>
+                                    </div>
+                                    <div class="service-content">
+                                        <h5>Rituel Spa</h5>
+                                        <p>Massage et soins bien-être</p>
+                                        <span class="service-price">+45.000 FCFA</span>
+                                    </div>
+                                    <label class="service-toggle-luxe">
+                                        <input type="checkbox">
+                                        <span class="toggle-slider"></span>
+                                    </label>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="personalization-actions">
+                        <button class="btn-luxe-prev" onclick="luxeSystem.prevStep()">
+                            <i class="fas fa-arrow-left"></i>
+                            <span>Retour</span>
+                        </button>
+                        <button class="btn-luxe-continue" onclick="luxeSystem.nextStep()">
+                            <span>Voir le Récapitulatif</span>
+                            <i class="fas fa-gem"></i>
+                            <div class="btn-glow"></div>
+                        </button>
+                    </div>
+                </div>
+
+                <!-- ÉTAPE 4: CONFIRMATION ULTIME -->
+                <div class="luxe-step" data-step="4">
+                    <div class="step-header-luxe">
+                        <h2 class="step-title">Finalisez Votre <span class="accent">Rêve</span></h2>
+                        <p class="step-subtitle">Dernière étape avant l'expérience inoubliable</p>
+                    </div>
+
+                    <div class="confirmation-ultime">
+                        <div class="confirmation-summary" data-aos="fade-right">
+                            <div class="summary-header-luxe">
+                                <i class="fas fa-receipt"></i>
+                                <h4>Récapitulatif Détaillé</h4>
+                            </div>
+                            <div class="summary-details-luxe">
+                                <div class="detail-section">
+                                    <h5>Votre Séjour</h5>
+                                    <div class="detail-item">
+                                        <span>Hébergement</span>
+                                        <span id="final-accommodation">-</span>
+                                    </div>
+                                    <div class="detail-item">
+                                        <span>Période</span>
+                                        <span id="final-dates">-</span>
+                                    </div>
+                                    <div class="detail-item">
+                                        <span>Durée</span>
+                                        <span id="final-duration">-</span>
+                                    </div>
+                                </div>
+
+                                <div class="detail-section">
+                                    <h5>Voyageurs</h5>
+                                    <div class="detail-item">
+                                        <span>Adultes</span>
+                                        <span id="final-adults">-</span>
+                                    </div>
+                                    <div class="detail-item">
+                                        <span>Enfants</span>
+                                        <span id="final-children">-</span>
+                                    </div>
+                                </div>
+
+                                <div class="detail-section">
+                                    <h5>Services Sélectionnés</h5>
+                                    <div id="final-services" class="services-list">
+                                        <div class="no-services">Aucun service supplémentaire</div>
+                                    </div>
+                                </div>
+
+                                <div class="detail-total">
+                                    <div class="total-line">
+                                        <span>Sous-total</span>
+                                        <span id="final-subtotal">0 FCFA</span>
+                                    </div>
+                                    <div class="total-line">
+                                        <span>Services</span>
+                                        <span id="final-services-total">0 FCFA</span>
+                                    </div>
+                                    <div class="total-main">
+                                        <strong>Total Final</strong>
+                                        <strong id="final-total">0 FCFA</strong>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="payment-ultime" data-aos="fade-left">
+                            <div class="payment-header">
+                                <i class="fas fa-lock"></i>
+                                <h4>Paiement Sécurisé</h4>
+                            </div>
+
+                            <form class="payment-form-luxe" id="payment-form">
+                                <div class="form-group-luxe">
+                                    <label>Nom Complet</label>
+                                    <div class="input-group-luxe">
+                                        <i class="fas fa-user"></i>
+                                        <input type="text" placeholder="Votre nom complet" required>
+                                    </div>
+                                </div>
+
+                                <div class="form-group-luxe">
+                                    <label>Email</label>
+                                    <div class="input-group-luxe">
+                                        <i class="fas fa-envelope"></i>
+                                        <input type="email" placeholder="votre@email.com" required>
+                                    </div>
+                                </div>
+
+                                <div class="form-group-luxe">
+                                    <label>Téléphone</label>
+                                    <div class="input-group-luxe">
+                                        <i class="fas fa-phone"></i>
+                                        <input type="tel" placeholder="+228 XX XX XX XX" required>
+                                    </div>
+                                </div>
+
+                                <div class="payment-methods-luxe">
+                                    <h5>Moyen de Paiement</h5>
+                                    <div class="methods-grid">
+                                        <label class="method-option">
+                                            <input type="radio" name="payment-method" value="card" checked>
+                                            <div class="method-content">
+                                                <i class="fas fa-credit-card"></i>
+                                                <span>Carte Bancaire</span>
+                                            </div>
+                                        </label>
+                                        <label class="method-option">
+                                            <input type="radio" name="payment-method" value="mobile">
+                                            <div class="method-content">
+                                                <i class="fas fa-mobile-alt"></i>
+                                                <span>Mobile Money</span>
+                                            </div>
+                                        </label>
+                                        <label class="method-option">
+                                            <input type="radio" name="payment-method" value="transfer">
+                                            <div class="method-content">
+                                                <i class="fas fa-university"></i>
+                                                <span>Virement</span>
+                                            </div>
+                                        </label>
+                                    </div>
+                                </div>
+
+                                <div class="payment-security">
+                                    <i class="fas fa-shield-alt"></i>
+                                    <span>Paiement 100% sécurisé - Cryptage SSL</span>
+                                </div>
+
+                                <button type="submit" class="btn-luxe-final">
+                                    <span>Confirmer & Payer</span>
+                                    <i class="fas fa-lock"></i>
+                                    <div class="btn-glow"></div>
+                                </button>
+                            </form>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- FOOTER LUXE -->
+    <footer class="luxe-footer">
+        <div class="container">
+            <div class="footer-content-luxe">
+                <div class="footer-brand">
+                    <h3>MAISON MAYAKI</h3>
+                    <p>L'art de vivre réinventé à Lomé</p>
+                </div>
+                <div class="footer-assurance">
+                    <i class="fas fa-award"></i>
+                    <span>Expérience 5 Étoiles Garantie</span>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- CONFIRMATION MODALE -->
+    <div class="confirmation-modal" id="confirmation-modal">
+        <div class="modal-content">
+            <div class="modal-success">
+                <div class="success-icon">
+                    <i class="fas fa-check"></i>
+                </div>
+                <h3>Réservation Confirmée !</h3>
+                <p>Votre expérience Maison Mayaki est confirmée</p>
+                <div class="success-details">
+                    <div class="detail">
+                        <span>Référence</span>
+                        <strong id="booking-ref">MM2024-001</strong>
+                    </div>
+                    <div class="detail">
+                        <span>Arrivée</span>
+                        <strong id="booking-checkin">--/--/----</strong>
+                    </div>
+                </div>
+                <button class="btn-luxe-modal" onclick="closeConfirmation()">
+                    <span>Parfait !</span>
+                    <i class="fas fa-champagne-glasses"></i>
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+    <script src="js/reservation-luxe.js"></script>
+
+    <script>
+        AOS.init({
+            duration: 1200,
+            once: true,
+            offset: 50
+        });
+
+        // Initialisation du système luxe
+        let luxeSystem;
+        document.addEventListener('DOMContentLoaded', () => {
+            luxeSystem = new LuxeReservationSystem();
+        });
+    </script>
+</body>
+</html>
